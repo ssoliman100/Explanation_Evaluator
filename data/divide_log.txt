@@ -1,0 +1,1 @@
+Split 817 records into data/truthfulqa_p1.csv (408) and data/truthfulqa_p2.csv (409)
