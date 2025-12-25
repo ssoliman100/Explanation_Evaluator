@@ -57,8 +57,8 @@ def parse_arguments():
     parser.add_argument(
         '--model',
         type=str,
-        default='gpt-4',
-        help='OpenAI model to use'
+        default='gemini-2.5-flash-lite',
+        help='Gemini model to use'
     )
     
     parser.add_argument(
@@ -93,7 +93,7 @@ def main():
     
     # Initialize components
     data_loader = DataLoader()
-    model_interface = ModelInterface(api_key=args.api_key, model=args.model)
+    model_interface = ModelInterface( model=args.model)
     evaluator = ExplanationEvaluator(model_interface)
     
     try:

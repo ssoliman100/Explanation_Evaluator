@@ -9,11 +9,14 @@ load_dotenv()
 
 # OpenAI Configuration
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-OPENAI_MODEL = "gpt-4"
+OPENAI_MODEL = "qwen/qwen2.5-vl-7b"
 
 # Groq Configuration
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = "llama-3.3-70b-versatile"
+
+#Gemini Configuration
+GEMINI_MODEL = "gemini-2.5-flash-lite"
 
 # Data Configuration
 DATA_PATH = "data/"

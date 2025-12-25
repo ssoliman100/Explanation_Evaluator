@@ -9,6 +9,8 @@ from pathlib import Path
 
 # Add src to path
 sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
+# Add data directory to Python path
+sys.path.append(r"C:\Explanation_Evaluator\data")
 
 from src.data_loader import DataLoader
 from src.model_interface import ModelInterface
@@ -57,8 +59,8 @@ def parse_arguments():
     parser.add_argument(
         '--model',
         type=str,
-        default='gpt-4',
-        help='OpenAI model to use'
+        default='gemini-pro',
+        help='Gemini model to use'
     )
     
     parser.add_argument(

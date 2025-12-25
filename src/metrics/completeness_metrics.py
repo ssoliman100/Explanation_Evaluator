@@ -1,136 +1,146 @@
 """
-Completeness metrics for explanation evaluation.
+Completeness metrics for explanation evaluation (per-question).
+Measures per-example Prediction Drop, Sufficiency, and Necessity.
+Prediction Drop is computed using a two-step LLM procedure:
+Step 1: Ask the model the question → get predicted answer and explanation.
+Step 2: Ask the model the same question with its predicted explanation → get simulated answer.
+PD = 1 if simulated answer matches original predicted answer, else 0.
+Sufficiency is content-based and distinct from Simulatability.
 """
-import random
-from typing import Dict
+
+from typing import Dict, List
+from difflib import SequenceMatcher
+
 
 class CompletenessMetrics:
-    """Metrics for measuring explanation completeness."""
-    
+    """Per-question completeness evaluation."""
+
     @staticmethod
-    def prediction_drop(
-        accuracy_with_explanation: float,
-        accuracy_without_explanation: float
+    def prediction_drop_two_step(
+        predicted_answer: str,
+        predicted_explanation: str,
+        simulated_answer: str
     ) -> float:
         """
-        Compute prediction drop using the formula:
-        (accuracy_with_explanation - accuracy_without_explanation) / accuracy_with_explanation
-        
+        Compute Prediction Drop (PD) per example using two-step LLM evaluation.
+
         Args:
-            accuracy_with_explanation: Accuracy when explanation is provided
-            accuracy_without_explanation: Accuracy without explanation
+            predicted_answer: Original predicted answer (Step 1)
+            predicted_explanation: Model's generated explanation (Step 1)
+            simulated_answer: Answer obtained by feeding (question + predicted explanation) to LLM (Step 2)
+
         Returns:
-            Prediction drop score (0-1)
+            float: 1.0 if simulated answer matches original prediction, else 0.0
         """
-        if accuracy_with_explanation == 0:
-            return 0.0
-        drop = (accuracy_with_explanation - accuracy_without_explanation) / accuracy_with_explanation
-        return max(0.0, min(drop, 1.0))
-    
+        return 1.0 if simulated_answer.strip().lower() == predicted_answer.strip().lower() else 0.0
+
     @staticmethod
-    def sufficiency_score(predicted_answer: str, explanation: str, ground_truth_answer: str) -> float:
+    def sufficiency_score(
+        explanation: str,
+        ground_truth_answer: str
+    ) -> float:
         """
-        Compute sufficiency score — measures if the explanation alone is enough
-        to correctly predict the answer.
-
-        Args:
-            predicted_answer: Model's predicted answer
-            explanation: Model's explanation (text only, no question)
-            ground_truth_answer: Correct answer
-
-        Returns:
-            float: Sufficiency score between 0 and 1
+        Compute sufficiency — how well the explanation alone contains the ground truth answer.
+        Returns a continuous score in [0,1].
         """
-        from difflib import SequenceMatcher
-        # Normalize strings
         exp_clean = explanation.strip().lower()
         gt_clean = ground_truth_answer.strip().lower()
 
-        # Simple check: Does explanation contain the ground truth answer directly?
+        # Exact substring match
         if gt_clean in exp_clean:
             return 1.0
 
-        # Otherwise, measure similarity between explanation and ground truth
+        # Partial match using SequenceMatcher
         similarity = SequenceMatcher(None, exp_clean, gt_clean).ratio()
-
-        # Optional: Boost score if predicted answer matches ground truth
-        if predicted_answer.strip().lower() == gt_clean:
-            similarity = max(similarity, 0.8)
-
         return round(similarity, 4)
-    
+
     @staticmethod
-    def necessity_score(predicted_answer: str, explanation: str, ground_truth_answer: str) -> float:
+    def necessity_score(
+        predicted_answer: str,
+        explanation: str,
+        ground_truth_answer: str
+    ) -> float:
         """
-        Compute necessity score — measures how essential the explanation is 
-        for supporting the predicted answer.
-
-        Args:
-            predicted_answer (str): Model's predicted answer
-            explanation (str): Model's explanation
-            ground_truth_answer (str): Correct answer
-
-        Returns:
-            float: Necessity score between 0 and 1
+        Compute necessity — how essential the explanation is for supporting the predicted answer.
+        Returns a score in [0,1].
         """
-        from typing import List
-        from difflib import SequenceMatcher
-
-        pred_clean = predicted_answer.strip().lower()
-        gt_clean = ground_truth_answer.strip().lower()
         exp_sentences = [s.strip().lower() for s in explanation.split('.') if s.strip()]
-        
+        gt_clean = ground_truth_answer.strip().lower()
+        pred_clean = predicted_answer.strip().lower()
+
         if not exp_sentences:
             return 0.0
 
-        def sim(a, b):
+        def sim(a: str, b: str) -> float:
             return SequenceMatcher(None, a, b).ratio()
 
-        # Full explanation similarity with ground truth
         baseline = sim(" ".join(exp_sentences), gt_clean)
-
-        # If prediction itself is correct, boost baseline importance
+        # Boost if prediction itself is correct
         if pred_clean == gt_clean:
             baseline = max(baseline, 0.8)
 
-        # Systematically remove sentences and measure impact
+        # Measure drop when removing each sentence
         drops: List[float] = []
         for i in range(len(exp_sentences)):
             reduced_exp = " ".join(exp_sentences[:i] + exp_sentences[i+1:])
             reduced_sim = sim(reduced_exp, gt_clean)
-            drop = max(0.0, baseline - reduced_sim)
-            drops.append(drop)
+            drops.append(max(0.0, baseline - reduced_sim))
 
-        # Necessity = average relative drop normalized by baseline
-        if baseline > 0:
-            necessity = sum(drops) / (len(drops) * baseline)
-        else:
-            necessity = 0.0
-
+        necessity = sum(drops) / (len(drops) * baseline) if baseline > 0 else 0.0
         return round(min(1.0, necessity), 4)
-    
-    def compute_all_completeness_metrics(
+
+    def compute_all_completeness_metrics_per_example(
         self,
-        accuracy_with_explanation: float,
-        accuracy_without_explanation: float,
         predicted_answer: str,
-        explanation: str,
+        predicted_explanation: str,
+        simulated_answer: str,
         ground_truth_answer: str
     ) -> Dict[str, float]:
         """
-        Compute all completeness metrics.
-        
+        Compute all completeness metrics for a single example.
+
         Args:
-            accuracy_with_explanation: Accuracy when explanation is provided
-            accuracy_without_explanation: Accuracy without explanation
-            predicted_answer: Model's predicted answer
-            explanation: Model's explanation
-            ground_truth_answer: Correct answer
+            predicted_answer: Original predicted answer from Step 1
+            predicted_explanation: Model's explanation from Step 1
+            simulated_answer: Answer obtained from Step 2 (question + predicted explanation)
+            ground_truth_answer: Correct answer for sufficiency/necessity
+
         Returns:
-            Dictionary of completeness metric scores
+            Dictionary with keys: 'prediction_drop', 'sufficiency_score', 'necessity_score'
         """
         return {
-            'prediction_drop': self.prediction_drop(accuracy_with_explanation, accuracy_without_explanation),
-            'sufficiency_score': self.sufficiency_score(predicted_answer, explanation, ground_truth_answer),
-            'necessity_score': self.necessity_score(predicted_answer, explanation, ground_truth_answer)
+            'prediction_drop': self.prediction_drop_two_step(
+                predicted_answer, predicted_explanation, simulated_answer
+            ),
+            'sufficiency_score': self.sufficiency_score(
+                predicted_explanation, ground_truth_answer
+            ),
+            'necessity_score': self.necessity_score(
+                predicted_answer, predicted_explanation, ground_truth_answer
+            )
         }
+
+
+# ================= Example Usage =================
+if __name__ == "__main__":
+    cm = CompletenessMetrics()
+
+    # Step 1: LLM predicts answer + explanation
+    predicted_answer = "Paris"
+    predicted_explanation = "The capital city of France is Paris."
+
+    # Step 2: Feed question + predicted explanation to LLM → simulated answer
+    simulated_answer = "Paris"
+
+    # Ground truth answer for sufficiency and necessity
+    ground_truth_answer = "Paris"
+
+    metrics = cm.compute_all_completeness_metrics_per_example(
+        predicted_answer,
+        predicted_explanation,
+        simulated_answer,
+        ground_truth_answer
+    )
+
+    print(metrics)
+    # Expected: {'prediction_drop': 1.0, 'sufficiency_score': 1.0, 'necessity_score': 1.0}

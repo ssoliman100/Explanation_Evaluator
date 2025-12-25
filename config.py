@@ -28,7 +28,7 @@ if GROQ_API_KEY and not os.environ.get("GROQ_API_KEY"):
 SAMPLE_SIZE = None
 
 # Additional config for model_interface.py compatibility
-OPENAI_MODEL = "gpt-4"
+OPENAI_MODEL = "qwen/qwen2.5-vl-7b"
 REQUEST_TIMEOUT = 60
 MAX_RETRIES = 3
 RETRY_DELAY = 5
