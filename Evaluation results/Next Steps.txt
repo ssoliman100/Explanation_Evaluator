@@ -1,0 +1,4 @@
+1- Send my requirements for LLM access credits.
+2- Chack for datasets containing explanation ground truth.
+3- Did the prompt of asking to get answer and explanation gives better LLM result.
+4- Clarify the research objective and business use.

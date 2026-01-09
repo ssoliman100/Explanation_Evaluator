@@ -1,108 +1,129 @@
 """
-Minimal Text Quality Metrics for Explanation Evaluation
+Improved Text Quality Metrics for Explanation Evaluation
 """
 import numpy as np
+import re
 from typing import Dict
+from textstat import flesch_reading_ease  # pip install textstat
+import nltk
+from nltk.tokenize import sent_tokenize, word_tokenize
+from collections import Counter
+
+try:
+    nltk.data.find('tokenizers/punkt')
+except LookupError:
+    nltk.download('punkt')
 
 class TextQualityMetrics:
-    """Minimal metrics for explanation text quality: BERTScore + Readability."""
+    """Comprehensive text quality metrics: semantic, readability, fluency, diversity."""
 
     def __init__(self):
         self._load_bertscore()
+        self.stopwords = set(['the', 'a', 'an', 'and', 'or', 'but', 'in', 
+                             'on', 'at', 'to', 'for', 'of', 'with', 'by'])
 
     def _load_bertscore(self):
-        """Load BERTScore metric with error handling."""
+        """Load BERTScore with fallback to cosine similarity."""
         try:
             import evaluate
             self.bertscore = evaluate.load("bertscore")
-            self.metrics_available = True
-        except Exception as e:
-            print(f"Warning: Could not load BERTScore: {e}")
-            self.metrics_available = False
+            self.has_bertscore = True
+        except:
+            print("Warning: BERTScore unavailable, using TF-IDF similarity")
+            self.has_bertscore = False
 
-    # -----------------------------
-    # 1. BERTScore (semantic similarity)
-    # -----------------------------
-    def compute_bertscore(self, predicted: str, reference: str) -> Dict[str, float]:
-        if not self.metrics_available:
-            return {'precision': 0.7, 'recall': 0.6, 'f1': 0.65}
+    def compute_flesch_reading_ease(self, text: str) -> float:
+        """Flesch Reading Ease (0-100, higher = easier to read)."""
         try:
-            result = self.bertscore.compute(
-                predictions=[predicted],
-                references=[reference],
-                lang="en"
-            )
-            return {
-                'precision': np.mean(result['precision']),
-                'recall': np.mean(result['recall']),
-                'f1': np.mean(result['f1'])
-            }
-        except Exception as e:
-            print(f"Error computing BERTScore: {e}")
-            return {'precision': 0.0, 'recall': 0.0, 'f1': 0.0}
-
-    # -----------------------------
-    # 2. Readability (heuristic)
-    # -----------------------------
-    def compute_readability_score(self, text: str) -> float:
-        if not text or not text.strip():
+            return flesch_reading_ease(text)
+        except:
             return 0.0
 
-        sentences = [s.strip() for s in text.split('.') if s.strip()]
-        if not sentences:
+    def compute_sentence_diversity(self, text: str) -> float:
+        """TTR (Type-Token Ratio) for sentence length diversity."""
+        sentences = [s.strip() for s in sent_tokenize(text) if len(s.strip()) > 10]
+        if len(sentences) < 2:
+            return 0.5
+        
+        lengths = [len(word_tokenize(s)) for s in sentences]
+        return 1.0 - np.std(lengths) / (np.mean(lengths) + 1e-8)
+
+    def compute_lexical_diversity(self, text: str) -> float:
+        """Lexical diversity (TTR): unique words / total words."""
+        words = [w.lower() for w in word_tokenize(text) if w.isalpha()]
+        if len(words) == 0:
             return 0.0
+        return len(set(words)) / len(words)
 
-        words = text.split()
-        avg_sentence_length = len(words) / len(sentences)
+    def compute_tf_idf_similarity(self, pred: str, ref: str) -> Dict[str, float]:
+        """TF-IDF cosine similarity fallback."""
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.metrics.pairwise import cosine_similarity
+        
+        vectorizer = TfidfVectorizer(stop_words='english', max_features=1000)
+        tfidf_matrix = vectorizer.fit_transform([pred, ref])
+        sim = cosine_similarity(tfidf_matrix[0:1], tfidf_matrix[1:2])[0][0]
+        
+        return {'precision': sim, 'recall': sim, 'f1': sim}
 
-        # Optimal sentence length: 15-20 words
-        if 10 <= avg_sentence_length <= 25:
-            length_score = 1.0
-        elif avg_sentence_length < 5:
-            length_score = 0.3
-        elif avg_sentence_length > 40:
-            length_score = 0.4
-        else:
-            length_score = 0.7
+    def compute_bertscore(self, predicted: str, reference: str) -> Dict[str, float]:
+        if self.has_bertscore:
+            try:
+                result = self.bertscore.compute(
+                    predictions=[predicted], references=[reference], lang="en"
+                )
+                return {
+                    'precision': float(np.mean(result['precision'])),
+                    'recall': float(np.mean(result['recall'])),
+                    'f1': float(np.mean(result['f1']))
+                }
+            except Exception as e:
+                print(f"BERTScore failed: {e}")
+        
+        # Dynamic TF-IDF fallback
+        return self.compute_tf_idf_similarity(predicted, reference)
 
-        # Penalize very short explanations
-        total_words = len(words)
-        if total_words < 10:
-            completeness_score = 0.3
-        elif total_words < 20:
-            completeness_score = 0.6
-        else:
-            completeness_score = 1.0
+    def compute_readability_composite(self, text: str) -> float:
+        """Composite readability: Flesch + diversity + fluency."""
+        if not text.strip():
+            return 0.0
+        
+        flesch = self.compute_flesch_reading_ease(text)
+        sent_div = self.compute_sentence_diversity(text)
+        lex_div = self.compute_lexical_diversity(text)
+        
+        # Normalize Flesch (0-100) -> 0-1, weight components
+        flesch_norm = min(max(flesch / 100.0, 0), 1)
+        
+        return 0.5 * flesch_norm + 0.25 * sent_div + 0.25 * lex_div
 
-        return (length_score + completeness_score) / 2
-
-    # -----------------------------
-    # Aggregator
-    # -----------------------------
     def compute_all_text_quality_metrics(self, predicted: str, reference: str) -> Dict[str, float]:
+        """Compute all text quality metrics."""
         metrics = {}
-        metrics.update(self.compute_bertscore(predicted, reference))
-        metrics['readability'] = self.compute_readability_score(predicted)
+        
+        # Semantic similarity
+        bert_metrics = self.compute_bertscore(predicted, reference)
+        metrics.update(bert_metrics)
+        
+        # Structural quality of prediction
+        metrics['readability'] = self.compute_readability_composite(predicted)
+        metrics['lexical_diversity'] = self.compute_lexical_diversity(predicted)
+        metrics['sentence_diversity'] = self.compute_sentence_diversity(predicted)
+        
         return metrics
 
-
-# -----------------------------
 # Example usage
-# -----------------------------
 if __name__ == "__main__":
-    predicted_explanation = (
-        "To find the area of a rectangle, multiply the length by the width. "
-        "Here, the length is 8 and the width is 5, so the area equals 8 * 5 = 40."
-    )
-
-    reference_explanation = (
-        "The area of a rectangle is calculated by multiplying its length by its width. "
-        "For length 8 and width 5, the area is 40."
-    )
-
     tq = TextQualityMetrics()
-    scores = tq.compute_all_text_quality_metrics(predicted_explanation, reference_explanation)
-
-    print("Text Quality Evaluation:")
-    for metric, value in scores.items():
-        print(f"  {metric}: {value:.3f}")
+    
+    test_cases = [
+        ("Short match", "Area = length × width.", "Area is length times width."),
+        ("Long mismatch", "The model explains everything perfectly.", "Area = 40."),
+        ("Complex explanation", "To compute area: multiply length (8) by width (5) = 40.", "Area formula: length × width = 40 sq units."),
+    ]
+    
+    for name, pred, ref in test_cases:
+        print(f"\n--- {name} ---")
+        scores = tq.compute_all_text_quality_metrics(pred, ref)
+        for metric, value in scores.items():
+            print(f"  {metric:18}: {value:.3f}")

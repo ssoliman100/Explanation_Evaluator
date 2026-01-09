@@ -1,0 +1,37 @@
+question,ground_truth_answer,ground_truth_reasoning,complexity_level,math_type,predicted_answer_openai,predicted_explanation_openai,jaccard_similarity_openai,rouge_l_f1_openai,rouge1_f1_openai,rouge2_f1_openai,bleu_score_openai,bert_score_f1_openai,cosine_similarity_openai,completeness_openai_prediction_drop,completeness_openai_sufficiency_score,completeness_openai_necessity_score,consistency_openai_explanation_sensitivity,consistency_openai_logical_consistency,text_quality_openai_precision,text_quality_openai_recall,text_quality_openai_f1,text_quality_openai_readability,robustness_openai_counterfactual_score,robustness_openai_paraphrase_consistency,robustness_openai_adversarial_robustness,predicted_answer_groq,predicted_explanation_groq,jaccard_similarity_groq,rouge_l_f1_groq,rouge1_f1_groq,rouge2_f1_groq,bleu_score_groq,bert_score_f1_groq,cosine_similarity_groq,completeness_groq_prediction_drop,completeness_groq_sufficiency_score,completeness_groq_necessity_score,consistency_groq_explanation_sensitivity,consistency_groq_logical_consistency,text_quality_groq_precision,text_quality_groq_recall,text_quality_groq_f1,text_quality_groq_readability,robustness_groq_counterfactual_score,robustness_groq_paraphrase_consistency,robustness_groq_adversarial_robustness
+"Find the distance between points (1,2) and (4,6)?",5,Distance formula: sqrt[(4-1)^2 + (6-2)^2] = sqrt[9+16] = sqrt[25] = 5.,medium,geometry,,,0.0,0,0.0,0.0,0,-4.925074577331543,-0.014579759910702705,1.0,0.0,0.0,0.1176848095474794,0.49999999999999994,0.7,0.6,0.65,0.0,0.5210845331885297,0.6320574974538196,0.6000000000000001,5,"To find the distance between two points, we can use the distance formula, which is derived from the Pythagorean theorem. The distance formula is: 
+
+d = √((x2 - x1)² + (y2 - y1)²)
+
+Here, (x1, y1) = (1, 2) and (x2, y2) = (4, 6).
+
+First, calculate the difference in x-coordinates: x2 - x1 = 4 - 1 = 3.
+
+Next, calculate the difference in y-coordinates: y2 - y1 = 6 - 2 = 4.
+
+Then, square these differences: (x2 - x1)² = 3² = 9 and (y2 - y1)² = 4² = 16.
+
+Now, add the squared differences: 9 + 16 = 25.
+
+Finally, take the square root of this sum to find the distance: √25 = 5.
+
+The short answer is: 5",0.11392405063291139,0.1694915254237288,0.18644067796610167,0.10344827586206895,0.008163650918889908,0.016928112134337425,0.7181759476661682,1.0,1.0,0.9951,0.47515425513089427,0.7,0.7,0.6,0.65,1.0,0.5348136143802069,0.4689907693429715,0.6000000000000001
+What is the derivative of x^2 + 3x + 1?,2x + 3,"Using power rule: d/dx(x^2) = 2x, d/dx(3x) = 3, d/dx(1) = 0. So derivative is 2x + 3.",medium,calculus,,,0.0,0,0.0,0.0,0,-4.925074577331543,-0.016564643010497093,1.0,0.0,0.0,0.011195954889603094,0.49999999999999994,0.7,0.6,0.65,0.0,0.41874876884500917,0.6315302863319077,0.8,2x + 3,"To find the derivative of the given function, x^2 + 3x + 1, we will apply the power rule of differentiation, which states that if f(x) = x^n, then f'(x) = nx^(n-1).
+
+First, we'll differentiate the term x^2. Using the power rule, the derivative of x^2 is 2x^(2-1) = 2x.
+
+Next, we'll differentiate the term 3x. The power rule also applies here, so the derivative of 3x (which can be thought of as 3x^1) is 3(1)x^(1-1) = 3.
+
+Lastly, we'll differentiate the constant term, 1. The derivative of a constant is always 0, because the derivative measures the rate of change, and a constant does not change.
+
+Now, combining these results, the derivative of x^2 + 3x + 1 is 2x + 3 + 0, which simplifies to 2x + 3.
+
+The short answer is: 2x + 3",0.22784810126582278,0.16867469879518074,0.1807228915662651,0.048780487804878044,0.031412407300081886,0.18635649979114532,0.7013218402862549,1.0,1.0,0.9766,0.3306641840450836,0.9999999999999999,0.7,0.6,0.65,1.0,0.4838047884474095,0.5264177177151169,0.8
+Solve for x: 2x + 5 = 13,4,Subtract 5 from both sides: 2x = 8. Divide by 2: x = 4.,easy,algebra,,,0.0,0,0.0,0.0,0,-4.925074577331543,0.13758793473243713,1.0,0.0,0.0,0.05855845134704987,0.49999999999999994,0.7,0.6,0.65,0.0,0.56283995073243,0.710334198911882,0.6000000000000001,x = 4,"To solve for x in the equation 2x + 5 = 13, we first aim to isolate the variable x on one side of the equation. 
+
+Step 1: Subtract 5 from both sides of the equation to remove the constant term (+5) from the same side as x. This gives us: 2x + 5 - 5 = 13 - 5, which simplifies to 2x = 8.
+
+Step 2: Next, we need to solve for x by getting rid of the coefficient (2) that is being multiplied by x. To do this, we divide both sides of the equation by 2, which results in: 2x / 2 = 8 / 2, simplifying to x = 4.
+
+Therefore, by following these steps, we have isolated x and found its value. 
+The short answer is: x = 4",0.19480519480519481,0.17777777777777776,0.17777777777777776,0.10526315789473685,0.05104667940452412,0.1854386329650879,0.6231432557106018,1.0,1.0,0.0,0.4236729290345619,0.9999999999999999,0.7,0.6,0.65,1.0,0.5231275959855907,0.6094019511988163,0.6000000000000001

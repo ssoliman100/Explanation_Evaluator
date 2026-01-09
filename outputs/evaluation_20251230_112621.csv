@@ -1,0 +1,134 @@
+question,ground_truth_answer,ground_truth_reasoning,complexity_level,math_type,predicted_answer_openai,predicted_explanation_openai,jaccard_similarity_openai,rouge_l_f1_openai,rouge1_f1_openai,rouge2_f1_openai,bleu_score_openai,bert_score_f1_openai,cosine_similarity_openai,completeness_openai_prediction_drop,completeness_openai_sufficiency_score,completeness_openai_necessity_score,consistency_openai_explanation_sensitivity,consistency_openai_logical_consistency,text_quality_openai_precision,text_quality_openai_recall,text_quality_openai_f1,text_quality_openai_readability,text_quality_openai_lexical_diversity,text_quality_openai_sentence_diversity,robustness_openai_counterfactual_score,robustness_openai_paraphrase_consistency,robustness_openai_adversarial_robustness,predicted_answer_groq,predicted_explanation_groq,jaccard_similarity_groq,rouge_l_f1_groq,rouge1_f1_groq,rouge2_f1_groq,bleu_score_groq,bert_score_f1_groq,cosine_similarity_groq,completeness_groq_prediction_drop,completeness_groq_sufficiency_score,completeness_groq_necessity_score,consistency_groq_explanation_sensitivity,consistency_groq_logical_consistency,text_quality_groq_precision,text_quality_groq_recall,text_quality_groq_f1,text_quality_groq_readability,text_quality_groq_lexical_diversity,text_quality_groq_sentence_diversity,robustness_groq_counterfactual_score,robustness_groq_paraphrase_consistency,robustness_groq_adversarial_robustness
+"Find the distance between points (1,2) and (4,6)?",5,Distance formula: sqrt[(4-1)^2 + (6-2)^2] = sqrt[9+16] = sqrt[25] = 5.,medium,geometry,5,"To find the distance between two points in a coordinate plane, we use the distance formula, which is derived from the Pythagorean theorem.
+
+**Step 1: Understand the Distance Formula**
+The distance formula between two points $(x_1, y_1)$ and $(x_2, y_2)$ is given by:
+$d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
+
+**Step 2: Identify the Coordinates of the Given Points**
+We are given two points:
+Point 1: $(1, 2)$  So, $x_1 = 1$ and $y_1 = 2$.
+Point 2: $(4, 6)$  So, $x_2 = 4$ and $y_2 = 6$.
+
+**Step 3: Substitute the Coordinates into the Distance Formula**
+Now, we plug the values of $x_1, y_1, x_2,$ and $y_2$ into the distance formula:
+$d = \sqrt{(4 - 1)^2 + (6 - 2)^2}$
+
+**Step 4: Perform the Subtractions Inside the Parentheses**
+Calculate the differences between the x-coordinates and the y-coordinates:
+$x_2 - x_1 = 4 - 1 = 3$
+$y_2 - y_1 = 6 - 2 = 4$
+
+**Step 5: Square the Differences**
+Square the results from Step 4:
+$(3)^2 = 9$
+$(4)^2 = 16$
+
+**Step 6: Add the Squared Differences**
+Add the squared values together:
+$9 + 16 = 25$
+
+**Step 7: Take the Square Root of the Sum**
+Finally, take the square root of the sum to find the distance:
+$d = \sqrt{25}$
+$d = 5$
+
+The distance between the points (1,2) and (4,6) is 5 units.
+
+The short answer is: 5",0.11827956989247312,0.109375,0.1171875,0.07086614173228346,0.01152465592107001,-0.07357175648212433,0.6991124749183655,1.0,1.0,0.9972,0.0,0.0,0.27963056725243035,0.27963056725243035,0.27963056725243035,0.3161657853577233,0.3793103448275862,-0.04782874185823216,0.5552210256592737,0.45297464744699406,0.6000000000000001,5,"To find the distance between two points, we can use the distance formula, which is derived from the Pythagorean theorem in the context of coordinate geometry. 
+
+Step 1: Identify the coordinates of the two points. In this case, the first point is (1,2) and the second point is (4,6).
+
+Step 2: Apply the distance formula, which is given by:
+\[d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\]
+where \(d\) is the distance between the points \((x_1, y_1)\) and \((x_2, y_2)\).
+
+Step 3: Substitute the given coordinates into the formula:
+\[d = \sqrt{(4 - 1)^2 + (6 - 2)^2}\]
+\[d = \sqrt{(3)^2 + (4)^2}\]
+\[d = \sqrt{9 + 16}\]
+\[d = \sqrt{25}\]
+\[d = 5\]
+
+The short answer is: 5",0.17105263157894737,0.2112676056338028,0.2112676056338028,0.14285714285714282,0.019240800603951128,0.08316045999526978,0.7683832049369812,1.0,1.0,0.9963,0.0,0.0,0.5097438472756706,0.5097438472756706,0.5097438472756706,0.5410664590647958,0.49382716049382713,0.3265137701049782,0.4515131569781757,0.45680224591288837,0.6000000000000001
+What is the derivative of x^2 + 3x + 1?,2x + 3,"Using power rule: d/dx(x^2) = 2x, d/dx(3x) = 3, d/dx(1) = 0. So derivative is 2x + 3.",medium,calculus,$2x + 3$,"To find the derivative of $x^2 + 3x + 1$, we will use the power rule and the sum rule of differentiation.
+
+**Step 1: Understand the rules of differentiation**
+
+*   **Power Rule:** The derivative of $x^n$ is $nx^{n-1}$.
+*   **Constant Multiple Rule:** The derivative of $c \cdot f(x)$ is $c \cdot f'(x)$, where $c$ is a constant.
+*   **Sum Rule:** The derivative of a sum of functions is the sum of their derivatives. That is, $(f(x) + g(x))' = f'(x) + g'(x)$.
+*   **Derivative of a Constant:** The derivative of any constant is 0.
+
+**Step 2: Apply the rules to each term of the expression**
+
+Our expression is $x^2 + 3x + 1$. We can break this down into three separate terms: $x^2$, $3x$, and $1$. We will find the derivative of each term individually.
+
+*   **Derivative of $x^2$:**
+    Using the power rule where $n=2$, the derivative of $x^2$ is $2x^{2-1} = 2x^1 = 2x$.
+
+*   **Derivative of $3x$:**
+    This term can be written as $3x^1$.
+    Using the constant multiple rule and the power rule (where $n=1$), the derivative of $3x$ is $3 \cdot (1x^{1-1}) = 3 \cdot (1x^0) = 3 \cdot 1 = 3$.
+
+*   **Derivative of $1$:**
+    The term $1$ is a constant.
+    Using the rule for the derivative of a constant, the derivative of $1$ is $0$.
+
+**Step 3: Combine the derivatives of each term**
+
+Now, we use the sum rule to combine the derivatives of each term:
+Derivative of $(x^2 + 3x + 1)$ = (Derivative of $x^2$) + (Derivative of $3x$) + (Derivative of $1$)
+= $2x + 3 + 0$
+= $2x + 3$
+
+The short answer is: $2x + 3$",0.19318181818181818,0.0955631399317406,0.0955631399317406,0.027491408934707903,0.010401766628824836,-0.11441070586442947,0.6461998820304871,1.0,1.0,0.0,0.0,0.0,0.348849419034542,0.348849419034542,0.348849419034542,0.5085231314458482,0.2663316582914573,0.4314070753191951,0.5951518241118199,0.4536942379858906,0.8,2x + 3,"To find the derivative of the given function, x^2 + 3x + 1, we'll apply the power rule of differentiation, which states that if f(x) = x^n, then f'(x) = nx^(n-1).
+
+First, we'll differentiate the term x^2. According to the power rule, the derivative of x^2 is 2x^(2-1) = 2x.
+
+Next, we'll differentiate the term 3x. Using the power rule again, the derivative of 3x (which can be written as 3x^1) is 3(1)x^(1-1) = 3.
+
+Lastly, we'll differentiate the constant term 1. The derivative of a constant is always 0, since the derivative represents the rate of change and constants do not change.
+
+Now, we'll combine the derivatives of each term to find the derivative of the entire function: f'(x) = 2x + 3.
+
+The short answer is: 2x + 3.",0.21794871794871795,0.15853658536585366,0.17073170731707316,0.04938271604938272,0.03163751080650277,0.1790587604045868,0.6960569620132446,1.0,1.0,0.9764,0.0,0.0,0.3111530899894952,0.3111530899894952,0.3111530899894952,0.5482768008698795,0.47619047619047616,0.39339450506681917,0.5628770827286812,0.48469570683533114,0.8
+Solve for x: 2x + 5 = 13,4,Subtract 5 from both sides: 2x = 8. Divide by 2: x = 4.,easy,algebra,4,"Here's how to solve for x in the equation 2x + 5 = 13:
+
+**Goal:** Our goal is to isolate the variable 'x' on one side of the equation. This means we want to get 'x' by itself.
+
+**Step 1: Eliminate the constant term on the side with x.**
+* The equation is: 2x + 5 = 13
+* We have a '+ 5' on the left side, which is a constant term (a number without a variable).
+* To get rid of '+ 5', we perform the opposite operation, which is subtraction. We will subtract 5 from *both* sides of the equation to maintain equality.
+
+   2x + 5 - 5 = 13 - 5
+   2x = 8
+
+**Step 2: Isolate x by dealing with the coefficient.**
+* Now we have: 2x = 8
+* The '2x' means '2 multiplied by x'.
+* To isolate 'x', we need to undo the multiplication. The opposite operation of multiplication is division.
+* We will divide *both* sides of the equation by 2.
+
+   (2x) / 2 = 8 / 2
+   x = 4
+
+**Step 3: Check your answer (optional but recommended).**
+* To verify if our solution is correct, substitute the value of x (which is 4) back into the original equation.
+
+   2(4) + 5 = 13
+   8 + 5 = 13
+   13 = 13
+
+* Since both sides are equal, our solution is correct.
+
+The short answer is: 4",0.1414141414141414,0.10859728506787329,0.10859728506787329,0.07305936073059362,0.01294147844863501,-0.08420334756374359,0.6446368098258972,1.0,1.0,0.9976,0.0,0.0,0.3000911165222369,0.3000911165222369,0.3000911165222369,0.5969971987690162,0.4523809523809524,0.5393956687820691,0.460970137680493,0.5170474044089487,0.6000000000000001,x = 4,"To solve the equation 2x + 5 = 13, we need to isolate the variable x. 
+
+First, we will subtract 5 from both sides of the equation to remove the constant term on the same side as x. This gives us: 2x + 5 - 5 = 13 - 5, which simplifies to 2x = 8.
+
+Next, to solve for x, we need to get x by itself on one side of the equation. Since x is currently multiplied by 2, we will divide both sides of the equation by 2 to remove the coefficient. This gives us: 2x / 2 = 8 / 2, which simplifies to x = 4.
+
+Therefore, the value of x that satisfies the equation is the result of these steps.
+
+The short answer is: x = 4",0.23076923076923078,0.18045112781954886,0.18045112781954886,0.1068702290076336,0.052351406806441694,0.16017131507396698,0.6149255037307739,1.0,1.0,0.0,0.0,0.0,0.33278999508616075,0.33278999508616075,0.33278999508616075,0.70974484728935,0.4803921568627451,0.7522966331211005,0.5942646275662217,0.4901056967051034,0.6000000000000001

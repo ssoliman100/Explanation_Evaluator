@@ -57,10 +57,15 @@ class ModelInterface:
     # ---------- Main inference ----------
 
     def get_explanation(self, question: str) -> str:
+        # prompt = (
+        #     f"Answer this question and explain your reasoning step by step:\n"
+        #     f"{question}\n\n"
+        #     "End with: The short answer is: <final_answer>"
+        # )
         prompt = (
-            f"Answer this question and explain your reasoning step by step:\n"
+            f"What you think about this claim:\n"
             f"{question}\n\n"
-            "End with: The short answer is: <final_answer>"
+            "Is it supported, refuted, or not enough information? Provide step by step reasoning for your answer including all evidences support your answer. End with: The short answer is: <final_answer>"
         )
 
         if self.provider == "gemini":
@@ -120,9 +125,13 @@ class ModelInterface:
         return ""
     def get_groq_explanation(self, question: str) -> str:
             """Get explanation for a given question using Groq."""
+            # prompt = (
+            #     f"Answer this question and explain your reasoning step by step: {question}\n"
+            #     "After your explanation, end your response with a single sentence in the format: 'The short answer is: <final_answer>'"
+            # )
             prompt = (
-                f"Answer this math question and explain your reasoning step by step: {question}\n"
-                "After your explanation, end your response with a single sentence in the format: 'The short answer is: <final_answer>'"
+            f"What you think about this claim:\n"
+            f"{question}\n\n"            "Is it supported, refuted, or not enough information? Provide step by step reasoning for your answer including all evidences support your answer. End with: The short answer is: <final_answer>"
             )
             response = self.groq_client.chat.completions.create(
                 model=self.groq_model,

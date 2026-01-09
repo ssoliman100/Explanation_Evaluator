@@ -1,0 +1,45 @@
+question,ground_truth_answer,ground_truth_reasoning,complexity_level,math_type,predicted_answer_openai,predicted_explanation_openai,jaccard_similarity_openai,error,simulatability_score_openai,simulatability_score_groq,simulatability_predicted_answer_openai
+"Find the distance between points (1,2) and (4,6)?",5,Distance formula: sqrt[(4-1)^2 + (6-2)^2] = sqrt[9+16] = sqrt[25] = 5.,medium,geometry,5,"To find the distance between two points in a 2-dimensional space, we use the distance formula derived from the Pythagorean theorem: 
+
+d = sqrt[(x2-x1)² + (y2-y1)²]
+
+Here, (x1, y1) and (x2, y2) are the coordinates of the two points. In our case, the point (1,2) is (x1, y1) and the point (4,6) is (x2, y2). Let's plug these values into our formula:
+
+d = sqrt[(4-1)² + (6-2)²]
+d = sqrt[(3)² + (4)²]
+d = sqrt[(9) + (16)]
+d = sqrt[25]
+d = 5
+
+Therefore, the distance between the points (1,2) and (4,6) is 5 units. So, the short answer is: 5.",0.22058823529411764,'CompletenessMetrics' object has no attribute 'prediction_drop',0.0,0.0,
+What is the derivative of x^2 + 3x + 1?,2x + 3,"Using power rule: d/dx(x^2) = 2x, d/dx(3x) = 3, d/dx(1) = 0. So derivative is 2x + 3.",medium,calculus,2x + 3,"The derivative of a function gives us a new function that tells us how the original function changes at any given point. We calculate the derivative using the rules of differentiation.
+
+The given function is a polynomial function: f(x) = x^2 + 3x + 1. It has three terms, and we will differentiate each term separately.
+
+1- The first term is x^2. As per the power rule of differentiation, the derivative of x^n is n*x^(n-1). So the derivative of x^2 would be 2*x^(2-1), which simplifies to 2x.
+
+2- The second term is 3x. For any constant times x the derivative is simply the constant, which is 3 in this case.
+
+3- The third term is 1. The derivative of any constant is always zero, so the derivative of 1 is zero.
+
+Adding the derivatives of each term together, we get the derivative of the function: 2x + 3.
+
+So, the derivative of the function f(x) = x^2 + 3x + 1 is 2x + 3.
+
+The short answer is: f'(x) = 2x + 3.",0.1978021978021978,'CompletenessMetrics' object has no attribute 'prediction_drop',0.0,0.0,
+Solve for x: 2x + 5 = 13,4,Subtract 5 from both sides: 2x = 8. Divide by 2: x = 4.,easy,algebra,4,"Step 1: Our goal is to isolate x, so our first move is to remove the ""+5"" from the left side of the equation. We achieve this by performing the opposite operation, subtraction, on both sides of the equation. 
+
+2x + 5 - 5 = 13 - 5.
+This simplifies to:
+
+2x = 8
+
+Step 2: Now, we have to isolate x from the 2 that is currently being multiplied with it. We can divide both sides by 2 to isolate x. 
+
+(2x) / 2 = 8 / 2
+
+This simplifies to:
+
+x = 4
+
+The short answer is: 4.",0.20634920634920634,'CompletenessMetrics' object has no attribute 'prediction_drop',1.0,0.0,4
