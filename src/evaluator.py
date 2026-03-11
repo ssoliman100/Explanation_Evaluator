@@ -109,55 +109,55 @@ class ExplanationEvaluator:
             ##################################################################
             #                               GROQ                             #
             ##################################################################
-            groq_exp = self.model_interface.get_groq_explanation(question)
-            groq_ans = self.model_interface.extract_answer(groq_exp)
+        #     groq_exp = self.model_interface.get_groq_explanation(question)
+        #     groq_ans = self.model_interface.extract_answer(groq_exp)
 
-            groq_noexp = self.model_interface.get_groq_explanation(question)
-            groq_ans_noexp = self.model_interface.extract_answer(groq_noexp)
+        #     groq_noexp = self.model_interface.get_groq_explanation(question)
+        #     groq_ans_noexp = self.model_interface.extract_answer(groq_noexp)
 
-            result["predicted_answer_groq"] = groq_ans
-            result["predicted_explanation_groq"] = groq_exp
+        #     result["predicted_answer_groq"] = groq_ans
+        #     result["predicted_explanation_groq"] = groq_exp
 
-            # Fidelity
-            result["jaccard_similarity_groq"] = \
-                self.fidelity.jaccard_similarity(groq_exp, gt_reasoning)
-            result["rouge_l_f1_groq"] = \
-                self.fidelity.rouge_scores(groq_exp, gt_reasoning).get("rougeL_f1")
-            result["rouge1_f1_groq"] = \
-                self.fidelity.rouge_scores(groq_exp, gt_reasoning).get("rouge1_f1")
-            result["rouge2_f1_groq"] = \
-                self.fidelity.rouge_scores(groq_exp, gt_reasoning).get("rouge2_f1")
-            result["bleu_score_groq"] = \
-                self.fidelity.bleu_score(groq_exp, gt_reasoning)
-            result["bert_score_f1_groq"] = \
-                self.fidelity.bert_score(groq_exp, gt_reasoning).get("bert_f1")
-            result["cosine_similarity_groq"] = \
-                self.fidelity.embedding_cosine_similarity(groq_exp, gt_reasoning)
+        #     # Fidelity
+        #     result["jaccard_similarity_groq"] = \
+        #         self.fidelity.jaccard_similarity(groq_exp, gt_reasoning)
+        #     result["rouge_l_f1_groq"] = \
+        #         self.fidelity.rouge_scores(groq_exp, gt_reasoning).get("rougeL_f1")
+        #     result["rouge1_f1_groq"] = \
+        #         self.fidelity.rouge_scores(groq_exp, gt_reasoning).get("rouge1_f1")
+        #     result["rouge2_f1_groq"] = \
+        #         self.fidelity.rouge_scores(groq_exp, gt_reasoning).get("rouge2_f1")
+        #     result["bleu_score_groq"] = \
+        #         self.fidelity.bleu_score(groq_exp, gt_reasoning)
+        #     result["bert_score_f1_groq"] = \
+        #         self.fidelity.bert_score(groq_exp, gt_reasoning).get("bert_f1")
+        #     result["cosine_similarity_groq"] = \
+        #         self.fidelity.embedding_cosine_similarity(groq_exp, gt_reasoning)
 
-            # Completeness
-            completeness_out_g = self.completeness.compute_all_completeness_metrics_per_example(
-                predicted_answer=groq_ans,
-                predicted_explanation=groq_exp,
-                simulated_answer=groq_ans_noexp,
-                ground_truth_answer=gt_answer
-            )
-            for k, v in completeness_out_g.items():
-                result[f"completeness_groq_{k}"] = v
+        #     # Completeness
+        #     completeness_out_g = self.completeness.compute_all_completeness_metrics_per_example(
+        #         predicted_answer=groq_ans,
+        #         predicted_explanation=groq_exp,
+        #         simulated_answer=groq_ans_noexp,
+        #         ground_truth_answer=gt_answer
+        #     )
+        #     for k, v in completeness_out_g.items():
+        #         result[f"completeness_groq_{k}"] = v
 
-            # Consistency (use compute_consistency_metrics)
-            consistency_out_g = self.consistency.compute_consistency_metrics(groq_exp)
-            for k, v in consistency_out_g.items():
-                result[f"consistency_groq_{k}"] = v
+        #     # Consistency (use compute_consistency_metrics)
+        #     consistency_out_g = self.consistency.compute_consistency_metrics(groq_exp)
+        #     for k, v in consistency_out_g.items():
+        #         result[f"consistency_groq_{k}"] = v
 
-            # Text quality
-            tq_g = self.text_quality.compute_all_text_quality_metrics(groq_exp, gt_reasoning)
-            for k, v in tq_g.items():
-                result[f"text_quality_groq_{k}"] = v
+        #     # Text quality
+        #     tq_g = self.text_quality.compute_all_text_quality_metrics(groq_exp, gt_reasoning)
+        #     for k, v in tq_g.items():
+        #         result[f"text_quality_groq_{k}"] = v
 
-            # Robustness
-            rob_g = self.robustness.compute_all_robustness_metrics(groq_ans, gt_answer)
-            for k, v in rob_g.items():
-                result[f"robustness_groq_{k}"] = v
+        #     # Robustness
+        #     rob_g = self.robustness.compute_all_robustness_metrics(groq_ans, gt_answer)
+        #     for k, v in rob_g.items():
+        #         result[f"robustness_groq_{k}"] = v
 
         except Exception as e:
             result["error"] = str(e)
@@ -170,9 +170,9 @@ class ExplanationEvaluator:
     def run_simulatability_prompts(self, df: pd.DataFrame) -> pd.DataFrame:
         """For each row, send explanation to LLM and compute simulatability score."""
         sim_prompt = (
-            "Given the explanation below, answer the question.\n"
+            "Given the explanation \n{exp}\n , answer the question.\n{q}\n"
             "Return ONLY the final answer.\n\n"
-            "Explanation:\n{exp}\n\nQuestion:\n{q}"
+            
         )
 
         for idx, row in tqdm(df.iterrows(), total=len(df), desc="Simulatability Pass"):
@@ -190,16 +190,16 @@ class ExplanationEvaluator:
                 df.loc[idx, "simulatability_score_openai"] = 0
 
             # ---------------------------- GROQ ----------------------------
-            try:
-                p = sim_prompt.format(exp=row.get("predicted_explanation_groq", ""), q=row["question"])
-                sim_ans_g = self.model_interface.extract_answer(self.model_interface.get_groq_explanation(p))
-                df.loc[idx, "simulatability_predicted_answer_groq"] = sim_ans_g
-                df.loc[idx, "simulatability_score_groq"] = int(
-                    sim_ans_g.strip().lower() == str(row.get("predicted_answer_groq", "")).strip().lower()
-                )
-            except Exception:
-                df.loc[idx, "simulatability_predicted_answer_groq"] = None
-                df.loc[idx, "simulatability_score_groq"] = 0
+            # try:
+            #     p = sim_prompt.format(exp=row.get("predicted_explanation_groq", ""), q=row["question"])
+            #     sim_ans_g = self.model_interface.extract_answer(self.model_interface.get_groq_explanation(p))
+            #     df.loc[idx, "simulatability_predicted_answer_groq"] = sim_ans_g
+            #     df.loc[idx, "simulatability_score_groq"] = int(
+            #         sim_ans_g.strip().lower() == str(row.get("predicted_answer_groq", "")).strip().lower()
+            #     )
+            # except Exception:
+            #     df.loc[idx, "simulatability_predicted_answer_groq"] = None
+            #     df.loc[idx, "simulatability_score_groq"] = 0
 
         return df
 
@@ -216,7 +216,7 @@ class ExplanationEvaluator:
         df_out = pd.DataFrame(results)
 
         # second pass stop it for less API calls
-        # df_out = self.run_simulatability_prompts(df_out)
+        df_out = self.run_simulatability_prompts(df_out)
 
         return df_out
 
