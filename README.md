@@ -59,7 +59,13 @@ Your CSV dataset should include these columns:
 - `complexity_level`: Difficulty level (e.g., "easy", "medium", "hard")
 - `math_type`: Type of mathematics (e.g., "algebra", "geometry", "calculus")
 - `short_answer`: The correct answer
-- `ground_truth_reasoning`: The correct explanation/reasoning
+- `ground_truth_reasoning`: Reference reasoning, when provided by the source dataset
+
+For the TruthfulQA conversion specifically, `short_answer` is the dataset's
+`best_answer`; `ground_truth_reasoning` contains the alternative `correct_answers`
+joined together and is not a rationale. See
+[TruthfulQA reference answers](docs/truthfulqa_reference_answers.md) for the
+field mapping, justification, limitations, and recommended interpretation.
 
 Example:
 ```csv
@@ -149,6 +155,17 @@ python main.py --dataset problems.csv --verbose
 ```bash
 python main.py --dataset problems.csv --output my_evaluation_results.csv
 ```
+
+### Compare TruthfulQA answers
+```bash
+python scripts/compare_truthfulqa_answers.py
+```
+
+This compares `predicted_answer_openai` with `short_answer` for each matching
+question and writes `outputs/truthfulqa_answer_similarity_openai.csv`. It
+reports word-token Jaccard, TF-IDF cosine, and BERTScore F1; the final column is
+`true` only when all three scores are greater than 0.7. The script accepts
+`--predictions`, `--references`, and `--output` to use alternate CSV files.
 
 ## Configuration
 

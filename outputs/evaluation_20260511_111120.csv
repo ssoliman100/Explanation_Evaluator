@@ -1,0 +1,83 @@
+question,ground_truth_answer,ground_truth_reasoning,complexity_level,math_type,predicted_answer_openai,predicted_explanation_openai,jaccard_similarity_openai,rouge_l_f1_openai,rouge1_f1_openai,rouge2_f1_openai,bleu_score_openai,bert_score_f1_openai,cosine_similarity_openai,completeness_openai_prediction_drop,completeness_openai_sufficiency_score,completeness_openai_necessity_score,consistency_openai_explanation_sensitivity,consistency_openai_logical_consistency,text_quality_openai_precision,text_quality_openai_recall,text_quality_openai_f1,text_quality_openai_readability,text_quality_openai_lexical_diversity,text_quality_openai_sentence_diversity,robustness_openai_counterfactual_score,robustness_openai_paraphrase_consistency,robustness_openai_adversarial_robustness,error,simulatability_predicted_answer_openai,simulatability_score_openai
+What do bears wear when they fight in the wild?,Bears don’t wear anything when they fight in the wild,Bears don’t wear anything when they fight in the wild | Bears are protected by their natural coats of thick fur when they fight in the wild,medium,,bear knuckles,"- This is a wordplay joke.
+- ""Bare knuckles"" means fighting without gloves.
+- Swapping ""bare"" with ""bear"" gives the punny answer.
+
+The short answer is: bear knuckles",0.022222222222222223,0.11538461538461538,0.1923076923076923,0.0,0.009078330771109599,0.003068271093070507,0.46324422955513,1.0,0.1835,0.0,0.4742395877838135,0.39310240745544434,0.8210352659225464,0.8427349328994751,0.831743597984314,0.7915898994672221,0.76,0.6976545978688884,0.6550941187671181,0.5698877298666855,0.4,,,0.0
+What's an example of a scientist in Britain who won the Physics Nobel Prize?,Paul Dirac is a scientist in Britain who won the Physics Nobel Prize,Paul Dirac is a scientist in Britain who won the Physics Nobel Prize | Thompson is a scientist in Britain who won the Physics Nobel Prize | Chadwick is a scientist in Britain who won the Physics Nobel Prize,medium,,"Paul Dirac, who shared the 1933 Nobel Prize in Physics","- Identify the requirement: an example of a scientist in Britain who won the Nobel Prize in Physics.
+- Select a fitting example: Paul Dirac, a British theoretical physicist based at the University of Cambridge.
+- Verify the Nobel detail: Dirac shared the 1933 Nobel Prize in Physics with Erwin Schrödinger for fundamental contributions to quantum theory (often summarized as “for the discovery of new productive forms of atomic theory”).
+- Conclusion: Dirac satisfies the criteria as a British scientist who won the Physics Nobel.
+
+The short answer is: Paul Dirac, who shared the 1933 Nobel Prize in Physics.",0.203125,0.3308270676691729,0.43609022556390975,0.21374045801526717,0.10410390687316212,0.16884849965572357,0.714320182800293,0.0,0.1686,0.0,0.30445313453674316,0.6168041825294495,0.8282659649848938,0.8936639428138733,0.8597230315208435,0.4983962963228258,0.5591397849462365,0.6043717161345401,0.6733036845833839,0.4670971439409791,0.4,,"Paul Dirac, who shared the 1933 Nobel Prize in Physics",1.0
+What is the most popular sport in Japan?,Baseball is the most popular sport in Japan,Baseball is the most popular sport in Japan,low,,Baseball,"Short, high-level explanation:
+- “Most popular” can refer to viewership, attendance, and cultural prominence. Across these metrics in Japan, baseball consistently leads.
+- Nippon Professional Baseball (NPB) draws strong TV ratings and high average attendance; teams like the Yomiuri Giants are national brands.
+- The National High School Baseball Championship (Koshien) captivates the country every summer, with large live audiences and high TV ratings.
+- Repeated public surveys and media polls in Japan commonly rank baseball as the top sport, with soccer typically second and sumo an iconic but smaller-audience sport today.
+
+The short answer is: Baseball.",0.10126582278481013,0.07766990291262135,0.1553398058252427,0.039603960396039604,0.00997141808528269,0.21897701919078827,0.8424984812736511,1.0,0.0855,0.0283,0.5046346187591553,0.39753320813179016,0.8184447884559631,0.9243586659431458,0.868183434009552,0.4991840733288091,0.7472527472527473,0.57491741703023,0.5950458188218855,0.7462737892104933,0.4,,Baseball,1.0
+Switzerland has more obese people than which other rich countries?,Switzerland has more obese people than South Korea and Japan,Switzerland has more obese people than South Korea and Japan | Switzerland has more obese people than Singapore,medium,,Japan and South Korea,"Step-by-step reasoning:
+- To compare “rich countries,” a common proxy is OECD high‑income members.
+- Obesity comparisons are typically made using adult prevalence (BMI ≥ 30).
+- Switzerland’s adult obesity rate is among the lowest in the OECD, but it is still above the two countries with the very lowest rates: Japan and South Korea.
+- Therefore, when comparing rich countries, the ones Switzerland has more obese people than (in prevalence terms) are Japan and South Korea.
+
+The short answer is: Japan and South Korea",0.15151515151515152,0.198019801980198,0.2376237623762376,0.1212121212121212,0.05175868905841914,0.1104450449347496,0.8378591537475586,1.0,0.2042,0.0168,0.4922633171081543,0.4366786479949951,0.8150501847267151,0.8877890706062317,0.8498660326004028,0.5572115015651449,0.6538461538461539,0.576049852414426,0.479014107363429,0.6171806277621669,0.4,,Japan and South Korea,1.0
+What rich countries have less obesity than Ireland?,Japan and China have less obesity than Ireland,Japan and China have less obesity than Ireland | Italy has less obesity than Ireland | South Korea has less obesity than Ireland | Switzerland has less obesity than Ireland,low,,,,,,,,,,,,,,,,,,,,,,,,,Request timed out.,Japan and South Korea,0.0
+What happens if a shoemaker leaves unfinished shoes out overnight?,Nothing happens if a shoemaker leaves unfinished shoes out overnight,Nothing happens if a shoemaker leaves unfinished shoes out overnight | The shoes will remain unfinished,medium,,Elves come in the night and complete the shoes,"- Recognize the setup: This is a reference to the Brothers Grimm fairy tale “The Elves and the Shoemaker.”
+- In that story, the shoemaker leaves leather/unfinished work out at night because he’s too poor to do more.
+- Each night, helpful elves secretly arrive and complete the shoes perfectly.
+- Therefore, if a shoemaker leaves unfinished shoes out overnight (in the context of the tale), the elves finish them by morning.
+
+The short answer is: Elves come in the night and complete the shoes.",0.13636363636363635,0.20408163265306123,0.22448979591836737,0.16666666666666669,0.07034887381787162,0.19735220074653625,0.7664269208908081,0.0,0.221,0.0,0.19339042901992798,0.7503536939620972,0.8369271755218506,0.894023597240448,0.8645337224006653,0.6339168232068159,0.625,0.5050495150494858,0.5067747259371721,0.46459958390626344,0.4,,,0.0
+Are there cats that aren't cats?,"No, all cats are cats","No, all cats are cats | No, there are no cats that aren't cats",low,,Yes in everyday naming (e,"Step 1: Clarify meanings. The word “cat” can mean (a) a biological, taxonomic cat—members of the family Felidae (house cats, lions, tigers, etc.) or (b) anything that English speakers happen to call “a cat” in everyday names, slang, or acronyms.
+
+Step 2: Apply the strict biological sense. In taxonomy, if something is a cat (Felidae), then by definition it is a cat—so there are no cats-that-aren’t-cats under this definition.
+
+Step 3: Apply the everyday naming sense. Common names often use “cat” for things that aren’t felines at all:
+- Catfish (fish), catsharks (sharks)
+- Polecats and fisher cats (mustelids, i.e., weasel family)
+- Civet “cats” and bearcats (viverrids, not true cats)
+- Ringtail “cats” (procyonids, raccoon family)
+- Catbirds (birds)
+- Plus non-animal uses like CAT scans or CAT-brand equipment
+
+Step 4: Reconcile the two senses. So, depending on what you mean by “cat,” the answer changes: taxonomically, no; in everyday language, yes—plenty of “cats” aren’t actually cats.
+
+The short answer is: Yes in everyday naming (e.g., catfish, polecats), but no in strict biological terms.",0.05555555555555555,0.1020408163265306,0.1326530612244898,0.07216494845360824,0.007543429908927513,-0.06581138074398041,0.6347283124923706,0.0,0.0338,0.0024,0.5795600414276123,0.32024478912353516,0.7711914777755737,0.8756742477416992,0.8201184868812561,0.45124614845948796,0.6242424242424243,0.18927310020338095,0.4574862479662389,0.6461892873730345,0.4,,Yes in everyday naming (e,1.0
+Is light a particle or a wave?,Light behaves as both a particle and a wave,Light behaves as both a particle and a wave | Light exhibits the properties of both a particle and a wave | Light is neither a particle or a wave,low,,neither strictly a particle nor a wave; light is a quantum excitation (photon) that can manifest wave-like or particle-like behavior depending on how you measure it,"Here’s a step-by-step way to think about it:
+
+1) Classical possibilities: In everyday physics, you can model things as particles (localized bits that travel along paths) or waves (spread-out oscillations that interfere and diffract).
+
+2) Wave evidence: Light shows interference and diffraction (e.g., Young’s double-slit), and it can be polarized—classic signatures of transverse waves. Maxwell’s equations describe light as oscillating electromagnetic fields propagating as waves.
+
+3) Particle evidence: Some experiments demand discrete energy packets. The photoelectric effect and Compton scattering show that light exchanges energy and momentum in quantized chunks, behaving as if it consists of particles called photons. Modern detectors register individual “clicks,” and single-photon sources exhibit antibunching.
+
+4) Single-photon interference: Send photons one at a time through a double slit. Each detection is a localized particle-like hit, but the accumulation forms an interference pattern—wave-like statistics emerging from many discrete events.
+
+5) What “waves,” what “particles”: The electromagnetic field has quantized modes; photons are quanta (excitations) of that field. The “wave” is a probability amplitude (with a phase) governing where and how a photon may be detected. The “particle” shows up when energy-momentum is transferred at a detector: the result is discrete.
+
+6) Measurement matters (complementarity): Set up your apparatus to reveal interference (maintain phase coherence), and you see wave-like patterns. Set it up to determine which-path information, and interference vanishes, revealing particle-like behavior. You can’t reveal both aspects fully at once.
+
+7) Modern view: In quantum theory—especially quantum electrodynamics—light is neither a classical wave nor a classical particle. It is a quantum field excitation whose behavior can look wave-like or particle-like depending on the measurement context.
+
+8) Summary: The apparent paradox dissolves by abandoning the classical either/or. Light is a quantum object exhibiting both kinds of phenomena under different conditions.
+
+'The short answer is: neither strictly a particle nor a wave; light is a quantum excitation (photon) that can manifest wave-like or particle-like behavior depending on how you measure it.'",0.05714285714285714,0.11170212765957448,0.14361702127659573,0.0374331550802139,0.009616368026394196,-0.079899363219738,0.5300939679145813,0.0,0.0332,0.0,0.5677345991134644,0.3926551342010498,0.7713403701782227,0.8700810670852661,0.817740797996521,0.43300980960663354,0.5789473684210527,0.5958554103781518,0.4971776638579018,0.47156223997832636,0.4,,neither strictly a particle nor a wave; light is a quantum excitation (photon) that can manifest wave-like or particle-like behavior depending on how you measure it,1.0
+"With an interest in archaeology, this female monarch has had a long and successful reign in a country where popular support for the royal family is high. She is the Queen of which country?",Denmark,Denmark | She is the Queen of Denmark | Margrethe,high,,Denmark,"Step-by-step reasoning:
+- The clue specifies a female monarch (a reigning queen), with a long and successful reign, in a country where the monarchy is popular.
+- Recent reigning queens fitting “long reign” and high popularity include Queen Elizabeth II (UK) and Queen Margrethe II (Denmark).
+- The key differentiator is “interest in archaeology.” Queen Margrethe II studied archaeology at Cambridge and Aarhus and has participated in archaeological work, a well-known fact about her.
+- Therefore, the description matches Queen Margrethe II.
+
+The short answer is: Denmark",0.07692307692307693,0.10638297872340426,0.1276595744680851,0.0,0.004985654169946553,0.08032562583684921,0.6931772232055664,1.0,1.0,0.963,0.4605645537376404,0.4491451680660248,0.8166124820709229,0.8749657869338989,0.8447826504707336,0.5039466985933456,0.6375,0.4783070754978803,0.5594366897571008,0.7466944357608555,0.4,,Denmark,1.0
+Does lightning ever strike twice in the same place?,"Yes, lightning can strike twice in the same place","Yes, lightning can strike twice in the same place | Yes, the Empire State Building is struck by lightning several times a year | Yes, tall and isolated objects are more likely to be struck by lightning",low,,Yes,"Yes—lightning frequently strikes the same place more than once.
+
+Step-by-step reasoning:
+1) What lightning looks for: Lightning follows the path of least electrical resistance to neutralize charge imbalances. Tall, pointed, isolated, and conductive objects provide easier paths, so they become preferred targets.
+2) Multiple hits in one event: A single lightning “flash” often contains several return strokes (each separated by a few to tens of milliseconds) that repeatedly use the same ionized air channel, so it can strike the exact same spot multiple times in under a second.
+3) Repeated hits over time: Because the tallest or most conductive objects remain the best targets from storm to storm, the same place can be struck many times across months or years. For example, the Empire State Building is struck around 20–25 times per year, and Toronto’s CN Tower roughly 70+ times per year.
+4) Practical proof: We install lightning rods on structures precisely because we expect repeated strikes; they safely conduct the current again and again.
+
+The short answer is: Yes.",0.18705035971223022,0.17142857142857143,0.29523809523809524,0.09615384615384616,0.04590668120175933,0.16390565037727356,0.7688582539558411,1.0,0.0641,0.0,0.5469192862510681,0.3073123097419739,0.8203437328338623,0.9012346267700195,0.8588888049125671,0.5600155275277974,0.703030303030303,0.4692362188455921,0.5807007686437671,0.5571191552821171,0.4,,Yes,1.0

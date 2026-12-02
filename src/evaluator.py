@@ -8,7 +8,7 @@ from tqdm import tqdm
 import os
 from datetime import datetime
 
-from .model_interface import ModelInterface
+from .model_interface_Gimini import ModelInterface
 from .metrics.fidelity_metrics import FidelityMetrics
 from .metrics.simulatability_metrics import SimulatabilityMetrics
 from .metrics.completeness_metrics import CompletenessMetrics
@@ -40,29 +40,39 @@ class ExplanationEvaluator:
 
         complexity = row.get("complexity_level", "unknown")
         math_type = row.get("math_type", "unknown")
-
+        # Currently evaluating an existing answer and explanation
+        predicted_answer_openai=row["predicted_answer_openai"]
+        predicted_explanation_openai = row["predicted_explanation_openai"]
         result: Dict[str, Any] = {
             "question": question,
             "ground_truth_answer": gt_answer,
             "ground_truth_reasoning": gt_reasoning,
             "complexity_level": complexity,
-            "math_type": math_type
+            "math_type": math_type,
+            # Currently evaluating an existing answer and explanation
+            "predicted_answer_openai": predicted_answer_openai,
+            "predicted_explanation_openai": predicted_explanation_openai
         }
 
         try:
             ##################################################################
             #                             OPENAI                            #
             ##################################################################
-            openai_exp = self.model_interface.get_explanation(question)
-            openai_ans = self.model_interface.extract_answer(openai_exp)
+            # openai_exp = self.model_interface.get_explanation(question)
+            # openai_ans = self.model_interface.extract_answer(openai_exp)
 
-            # No-explanation (simulated) version
-            openai_noexp = self.model_interface.get_explanation(question)
-            openai_ans_noexp = self.model_interface.extract_answer(openai_noexp)
+            # # No-explanation (simulated) version
+            # openai_noexp = self.model_interface.get_explanation(question)
+            # openai_ans_noexp = self.model_interface.extract_answer(openai_noexp)
 
-            result["predicted_answer_openai"] = openai_ans
-            result["predicted_explanation_openai"] = openai_exp
+            # result["predicted_answer_openai"] = openai_ans
+            # result["predicted_explanation_openai"] = openai_exp
 
+            #Evaluating existing explanation and answer, not generating new ones to save API calls and costs during development
+            openai_exp = predicted_explanation_openai
+            openai_ans = predicted_answer_openai
+            openai_noexp = predicted_explanation_openai
+            openai_ans_noexp = predicted_answer_openai
             # --------------------------- FIDELITY -------------------------
             result["jaccard_similarity_openai"] = \
                 self.fidelity.jaccard_similarity(openai_exp, gt_reasoning)
@@ -216,7 +226,7 @@ class ExplanationEvaluator:
         df_out = pd.DataFrame(results)
 
         # second pass stop it for less API calls
-        df_out = self.run_simulatability_prompts(df_out)
+        # df_out = self.run_simulatability_prompts(df_out)
 
         return df_out
 
