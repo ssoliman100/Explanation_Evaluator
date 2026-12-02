@@ -45,5 +45,5 @@ NLTK_DOWNLOADS = ['punkt', 'punkt_tab']
 
 # Model timeout and retry settings
 REQUEST_TIMEOUT = 60
-MAX_RETRIES = 3
+MAX_RETRIES = 50
 RETRY_DELAY = 1

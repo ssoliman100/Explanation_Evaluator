@@ -54,11 +54,19 @@ def parse_arguments():
         help='OpenAI API key'
     )
     
+     #Gemini model argument
+    # parser.add_argument(
+    #     '--model',
+    #     type=str,
+    #     default='gemini-pro',
+    #     help='Gemini model to use'
+    # )
+     #GPT model argument
     parser.add_argument(
         '--model',
         type=str,
-        default='gemini-2.5-flash-lite',
-        help='Gemini model to use'
+        default='gpt-5',
+        help='OpenAI model to use'
     )
     
     parser.add_argument(

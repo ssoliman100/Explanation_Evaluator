@@ -13,7 +13,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), 'src'))
 sys.path.append(r"C:\Explanation_Evaluator\data")
 
 from src.data_loader import DataLoader
-from src.model_interface import ModelInterface
+from src.model_interface_Gimini import ModelInterface
 from src.evaluator import ExplanationEvaluator
 from src.utils import setup_nltk, ensure_directory
 from config import OPENAI_API_KEY, OUTPUT_PATH, SAMPLE_SIZE
@@ -55,14 +55,20 @@ def parse_arguments():
         default=OPENAI_API_KEY,
         help='OpenAI API key'
     )
-    
+    #Gemini model argument
+    # parser.add_argument(
+    #     '--model',
+    #     type=str,
+    #     default='gemini-pro',
+    #     help='Gemini model to use'
+    # )
+     #GPT model argument
     parser.add_argument(
         '--model',
         type=str,
-        default='gemini-pro',
-        help='Gemini model to use'
+        default='GPT-5.2',
+        help='OpenAI model to use'
     )
-    
     parser.add_argument(
         '--verbose', '-v',
         action='store_true',

@@ -30,7 +30,7 @@ SAMPLE_SIZE = None
 # Additional config for model_interface.py compatibility
 OPENAI_MODEL = "qwen/qwen2.5-vl-7b"
 REQUEST_TIMEOUT = 60
-MAX_RETRIES = 3
+MAX_RETRIES = 50
 RETRY_DELAY = 5
 OUTPUT_PATH = "outputs"
 SAMPLE_SIZE = None

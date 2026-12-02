@@ -17,6 +17,8 @@ from sentence_transformers import SentenceTransformer
 # BERTScore
 from bert_score import score as bert_score
 
+from transformers import logging
+logging.set_verbosity_error()
 
 # Ensure tokenizer is available
 try:
